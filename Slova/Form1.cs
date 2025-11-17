@@ -12,10 +12,10 @@ namespace Slova
 {
     public partial class Form1 : Form
     {
-        private List<string> words = new List<string> { "cat", "dog", "bird", "tree", "sky" }; // Слова для игры
-        private string currentWord; // Текущее слово
-        private int correct = 0; // Правильные ответы
-        private int incorrect = 0; // Неправильные ответы
+        private List<string> words = new List<string> { "cat", "dog", "bird", "tree", "sky" }; 
+        private string currentWord; 
+        private int correct = 0; 
+        private int incorrect = 0; 
         public Form1()
         {
             InitializeComponent();
@@ -27,27 +27,27 @@ namespace Slova
             Random rand = new Random();
             int i = rand.Next(words.Count);
             currentWord = words[i];
-            wordLabel.Text = currentWord;  // Слово на экране
-            inputTextBox.Clear(); // Очистка поля ввода
-            inputTextBox.Focus(); // Фокус на поле ввода
+            wordLabel.Text = currentWord;  
+            inputTextBox.Clear(); 
+            
         }
 
 
         private void inputTextBox_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Enter) // Если Enter
+            if (e.KeyCode == Keys.Enter) 
             {
-                if (inputTextBox.Text == currentWord) // Проверка правильности
+                if (inputTextBox.Text == currentWord) 
                 {
-                    correct++; // Увеличение счетчика
+                    correct++; 
                 }
                 else
                 {
-                    incorrect++;  // Увеличение счетчика
+                    incorrect++;  
                 }
-                correctLabel.Text = "Правильно: " + correct; // Обновление label
-                incorrectLabel.Text = "Неправильно: " + incorrect; // Обновление label
-                NewWord();  // Новое слово
+                correctLabel.Text = "Правильно: " + correct;
+                incorrectLabel.Text = "Неправильно: " + incorrect; 
+                NewWord();  
                 e.Handled = true;
             }
         }
